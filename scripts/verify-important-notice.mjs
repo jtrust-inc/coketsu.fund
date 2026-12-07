@@ -20,7 +20,7 @@ assert.ok(news.includes('現在、公開中のお知らせはありません。'
 const sitemap = await readFile(new URL('sitemap.xml', root), 'utf8');
 assert.ok(!sitemap.includes(route));
 assert.ok(sitemap.includes('https://coketsu.fund/features/'));
-assert.ok(features.includes('現在、公開中の特集はありません。'));
+assert.ok(features.includes('現在、公開中のコラムはありません。'));
 assert.ok(features.includes('<link rel="canonical" href="https://coketsu.fund/features/"'));
 assert.equal((features.match(/<h1\b/g) || []).length, 1);
 console.log('Withdrawal verified: article absent; no banner, listing or sitemap entry; news/login menu retained.');
