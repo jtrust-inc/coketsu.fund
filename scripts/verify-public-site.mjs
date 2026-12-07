@@ -29,7 +29,7 @@ try {
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),production+route);
     assert.equal(await page.locator('meta[name="google-site-verification"]').count(),1);
     for(const selector of ['meta[property="og:title"]','meta[property="og:description"]','meta[property="og:image"]','meta[name="twitter:card"]'])assert.equal(await page.locator(selector).count(),1,route+selector);
-    for(const parent of ['header','footer'])for(const [href,label]of [['/news/','お知らせ'],['/features/','特集']])assert.equal(await page.locator(`${parent} a[href="${href}"]`).innerText(),label);
+    for(const parent of ['header','footer'])for(const [href,label]of [['/news/','お知らせ'],['/features/','コラム']])assert.equal(await page.locator(`${parent} a[href="${href}"]`).innerText(),label);
     const state=await page.evaluate(()=>({text:document.body.innerText,ids:[...document.querySelectorAll('[id]')].map(x=>x.id),images:[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src),overflow:document.documentElement.scrollWidth>innerWidth+1,links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')),assets:[...document.querySelectorAll('img[src],script[src],link[rel="stylesheet"]')].map(e=>e.getAttribute('src')||e.getAttribute('href'))}));
     assert.ok(!state.text.includes('\uFFFD'),route+' encoding');
     assert.ok(!state.overflow,route+' overflow '+width);

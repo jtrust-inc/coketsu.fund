@@ -11,7 +11,7 @@ export function renderArticle(catalog, key, id) {
   const items = catalog.articles.filter(article => article.collection === key && !withdrawnIds.has(article.id));
   const article = id ? items.find(item => item.id === id) : undefined;
   if (id && !article) return null;
-  const title = article?.title || collection.label;
+  const title = article?.title || collection.heading || collection.label;
   const route = article?.route || `/${key}/`;
   const description = article?.description || collection.description;
   const image = article?.image || `${origin}/wp-content/uploads/2025/04/coketsu2.png`;
@@ -19,7 +19,7 @@ export function renderArticle(catalog, key, id) {
   const cards = items.map(item => `<article class="article-card"><a href="${item.route}">${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.imageAlt)}" loading="lazy" width="800" height="450">` : ''}<div class="article-card-body"><time datetime="${item.publishedAt}">${displayDate(item.publishedAt)}</time><h2>${esc(item.title)}</h2><p>${esc(item.description)}</p><span>記事を読む →</span></div></a></article>`).join('');
   const content = article
     ? `${crumb}<div class="site-body"><div class="container"><article class="entry-body cms-article"><p><a href="/${key}/">${collection.label}</a> · <time datetime="${article.publishedAt}">${displayDate(article.publishedAt)}</time></p><h1>${esc(title)}</h1>${article.image ? `<img class="article-cover" src="${esc(image)}" alt="${esc(article.imageAlt)}" width="1200" height="675">` : ''}<div class="article-body">${article.body}</div><p class="article-publisher">発信：株式会社ジェイトラスト / COKETSU FUND</p><p><a href="/${key}/">← ${collection.label}一覧へ戻る</a></p></article></div></div>`
-    : `<div class="page-header"><div class="container"><h1 class="page-header-title">${title}</h1></div></div>${crumb}<div class="site-body"><div class="container"><div class="article-grid">${cards}</div></div></div>`;
+    : `<div class="page-header"><div class="container"><h1 class="page-header-title">${title}</h1></div></div>${crumb}<div class="site-body"><div class="container">${collection.heading ? `<p class="column-intro">${esc(description)}</p>` : ''}<div class="article-grid">${cards}</div></div></div>`;
   const graph = [
     { '@type': 'Organization', '@id': `${origin}/#organization`, name: '株式会社ジェイトラスト', url: 'https://jtrust-inc.jp/' },
     { '@type': 'WebSite', '@id': `${origin}/#website`, name: 'Coketsu fund.', url: origin + '/', publisher: { '@id': `${origin}/#organization` } },

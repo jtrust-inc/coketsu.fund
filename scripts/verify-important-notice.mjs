@@ -11,16 +11,16 @@ for (const html of [home, news, features]) {
   assert.ok(!html.includes('Securitize'), 'withdrawn notice must not be rendered');
   const header = /<header\b[\s\S]*?<\/header>/.exec(html)?.[0];
   assert.ok(header?.includes('href="/news/">お知らせ</a>'), 'header news menu missing');
-  assert.ok(header?.includes('href="/features/">特集</a>'), 'header features menu missing');
+  assert.ok(header?.includes('href="/features/">コラム</a>'), 'header features menu missing');
   const footer = /<footer\b[\s\S]*?<\/footer>/.exec(html)?.[0];
-  assert.ok(footer?.includes('href="/features/">特集</a>'), 'footer features menu missing');
+  assert.ok(footer?.includes('href="/features/">コラム</a>'), 'footer features menu missing');
   assert.ok(header?.includes('https://invest.coketsu.fund/#/login'), 'investor login must remain');
 }
 assert.ok(news.includes('現在、公開中のお知らせはありません。'));
 const sitemap = await readFile(new URL('sitemap.xml', root), 'utf8');
 assert.ok(!sitemap.includes(route));
 assert.ok(sitemap.includes('https://coketsu.fund/features/'));
-assert.ok(features.includes('現在、公開中の特集はありません。'));
+assert.ok(features.includes('現在、公開中のコラムはありません。'));
 assert.ok(features.includes('<link rel="canonical" href="https://coketsu.fund/features/"'));
 assert.equal((features.match(/<h1\b/g) || []).length, 1);
 console.log('Withdrawal verified: article absent; no banner, listing or sitemap entry; news/login menu retained.');

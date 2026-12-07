@@ -2,7 +2,7 @@ import sanitizeHtml from 'sanitize-html';
 
 export const collections = [
   { key: 'news', label: 'お知らせ', description: 'Coketsu fund.からのお知らせをご案内します。' },
-  { key: 'features', label: '特集', description: 'Coketsu fund.の特集記事をご案内します。' },
+  { key: 'features', label: 'コラム', heading: '不動産クラウドファンディングのコラム', description: '不動産クラウドファンディングの仕組み、想定利回りや元本割れなど、投資を検討する前に知っておきたいポイントを図解で解説します。' },
 ];
 // Explicit withdrawal must survive subsequent CMS connection/imports.
 export const withdrawnIds = new Set(['2026-11-05-service-notice']);
