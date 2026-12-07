@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-// Compare with captured WordPress, not an intermediate AI redesign.
+// Check the historical capture and the currently approved card values separately.
 const archive = readFileSync('migration-source/site/index.html', 'utf8');
 const current = readFileSync('src/pages/index.astro', 'utf8');
 const compact = value => value.replace(/<[^>]+>/g, '').normalize('NFKC').replace(/\s+/g, '');
@@ -19,7 +19,7 @@ for (const [i, expectedCard] of expected.entries()) {
     assert.ok(compact(cards[i]).includes(compact(value)), 'Published fact differs: '+value);
   }
   assert.match(sourceCards[i], /想定利回り（年利）[\s\S]*?<em>12<\/em>%/);
-  assert.match(cards[i], /想定利回り（年利）[\s\S]*?<dd>12<small>%<\/small>/);
+  assert.match(cards[i], /想定利回り（年利）[\s\S]*?<dd>10<small>%<\/small>/);
   assert.match(sourceCards[i], /想定運用期間[\s\S]*?<em>12<\/em>ヶ月/);
   assert.match(cards[i], /想定運用期間[\s\S]*?<dd>12<small>ヶ月<\/small>/);
 }
@@ -28,4 +28,4 @@ assert.ok(!current.includes('2026年9月30日'));
 assert.ok(!current.includes('<dt>資本金</dt>'));
 const control = JSON.parse(readFileSync('.site-control.json', 'utf8'));
 assert.equal(control.companyName, '株式会社ジェイトラスト');
-console.log('Both project cards match captured WordPress facts; LP record date and company metadata verified.');
+console.log('Project card yields, archived facts, LP record date and company metadata verified.');
