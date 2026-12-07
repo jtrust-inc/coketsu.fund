@@ -25,9 +25,9 @@ try {
     assert.ok(featureBox && featureBox.x >= 0 && featureBox.x + featureBox.width <= width + 1);
     await featureMenu.click();
     await page.waitForURL(`${base}/features/`);
-    assert.equal(await page.locator('h1').innerText(), '特集');
-    assert.ok((await page.locator('.entry-body').innerText()).includes('現在、公開中の特集はありません。'));
-    assert.equal(await page.locator('.breadcrumb [aria-current="page"]').innerText(), '特集');
+    assert.equal(await page.locator('h1').innerText(), '不動産クラウドファンディングのコラム');
+    assert.ok((await page.locator('.entry-body').innerText()).includes('現在、公開中のコラムはありません。'));
+    assert.equal(await page.locator('.breadcrumb [aria-current="page"]').innerText(), '不動産クラウドファンディングのコラム');
     assert.equal(await page.locator('footer a[href="/features/"]').count(), 1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     const response = await page.request.get(`${base}/news/2026-11-05-service-notice/`);

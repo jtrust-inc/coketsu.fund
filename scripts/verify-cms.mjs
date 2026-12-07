@@ -89,6 +89,13 @@ try {
     assert.ok(result.headers.get('content-security-policy').includes("object-src 'none'"));
     assert.equal(result.headers.get('x-robots-tag'), host.endsWith('.workers.dev') ? 'noindex, nofollow' : null);
   }
+  const column = await mf.dispatchFetch('https://coketsu.fund/features/');
+  const columnHtml = await column.text();
+  assert.equal(column.status, 200);
+  assert.ok(columnHtml.includes('<h1 class="page-header-title">不動産クラウドファンディングのコラム</h1>'));
+  assert.ok(columnHtml.includes('/features/published-test/'));
+  const draftOnly = await mf.dispatchFetch('https://coketsu.fund/features/private-draft/?draftKey=do-not-forward');
+  assert.equal(draftOnly.status, 404);
   const beforeWithdrawn = upstreamCalls;
   assert.equal((await mf.dispatchFetch('https://coketsu.fund/news/2026-11-05-service-notice/')).status, 404);
   assert.equal(upstreamCalls, beforeWithdrawn);
