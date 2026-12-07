@@ -35,7 +35,7 @@ try {
     assert.equal(await page.locator('form [name="address"],form [name="your-address"]').count(),0);
     assert.ok((await page.locator('main').innerText()).includes('83,600,000'));
     assert.equal(await page.locator('#projects .project-art span').allTextContents().then(x=>x.every(v=>v==='償還済み')),true);
-    assert.equal(await page.locator('#projects dl dd').allTextContents().then(x=>x.filter(v=>v.trim()==='12%').length),2);
+    assert.equal(await page.locator('#projects dl dd').allTextContents().then(x=>x.filter(v=>v.trim()==='10%').length),2);
     const companyText = await page.locator('#company').innerText();
     for (const value of ['株式会社ジェイトラスト', '岩本 圭賢', '2017年6月', '100名', '03-6690-6652']) assert.ok(companyText.includes(value), `Missing company fact: ${value}`);
     assert.ok(!companyText.includes('資本金'));

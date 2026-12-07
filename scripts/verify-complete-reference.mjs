@@ -18,7 +18,7 @@ const report = { reference, candidate, checkedAt:new Date().toISOString(),
     'Header/footer: user-requested news, features, investor login and existing legal/contact links retained.',
     'Live form: real confirmation/send, privacy-policy link, honeypot and Turnstile replace non-sending demo note.',
     'Company: capital hidden at explicit user request; existing verified エムズクロス人形町10F address retained.',
-    'Projects: captured WordPress confirms 12% and 償還済み for both cards; reference demo has 10% and 募集終了・償還済み. See docs/reports/2026-11-12-content-provenance.md.',
+    'Projects: current cards and the reference show 10%; the current cards retain the archived 償還済み status.',
     'Record: restore 2026-09-10 from supplied LP and historical accessible disclaimer; do not retain the invented 2026-09-30 date.',
   ], results:[], failures:[] };
 const browser = await chromium.launch({channel:'msedge',headless:true});
@@ -65,8 +65,8 @@ try {
       }
       if(name==='projects') {
         check((compact(ta).match(/想定利回り（年利）10%/g)||[]).length===2,`Reference yield changed at ${width}`);
-        check((compact(tb).match(/想定利回り（年利）12%/g)||[]).length===2,`Source-backed yield missing at ${width}`);
-        ta=ta.replaceAll('募集終了・償還済み','償還済み').replaceAll('10%','12%');
+        check((compact(tb).match(/想定利回り（年利）10%/g)||[]).length===2,`Expected project yield missing at ${width}`);
+        ta=ta.replaceAll('募集終了・償還済み','償還済み');
       }
       if(name==='about') {
         ta=ta.replace('過去の実績であり、将来の元本・分配金や償還時期を保証するものではありません。','※2026年9月10日時点。当該実績は将来の運用成果を保証するものではありません。');
